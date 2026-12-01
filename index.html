@@ -789,7 +789,7 @@ html:not(.js) .legal:target,.legal.is-open{display:block}
 
 .view.on{visibility:visible;opacity:1}
 
-.demo:not(.on),.demo:not(.on) *{visibility:hidden !important;pointer-events:none}
+.demo:not(.on),.demo:not(.on) .view,.view:not(.on){visibility:hidden;pointer-events:none}
 
 .motion .view.on{transition:opacity .2s ease,transform .25s var(--ease-out)}
 
@@ -823,31 +823,31 @@ html:not(.js) .legal:target,.legal.is-open{display:block}
 
 
 /* prévias de anúncio */
-.ad-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.dm-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
 
-.ad-notes{display:flex;flex-direction:column;gap:10px}
+.dm-notes{display:flex;flex-direction:column;gap:10px}
 
-.ad-creative{position:relative;margin:0;width:250px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#2B2F36 0%,#14161A 100%);color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.dm-creative{position:relative;margin:0;width:250px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#2B2F36 0%,#14161A 100%);color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
 
-.ad-creative > img,.ad-creative > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dm-creative > img,.dm-creative > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-.adc-facade{position:absolute;left:0;right:0;top:0;height:58%;background:
+.pc-facade{position:absolute;left:0;right:0;top:0;height:58%;background:
  linear-gradient(180deg,rgba(20,22,26,0) 40%,#181A1F 100%),
  repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.16) 14px 30px,transparent 30px 44px),
  repeating-linear-gradient(180deg,transparent 0 16px,rgba(20,22,26,.9) 16px 30px),
  linear-gradient(180deg,#5A606B,#3B4048)}
 
-.adc-brand{position:absolute;top:16px;left:18px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.45)}
+.pc-brand{position:absolute;top:16px;left:18px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.45)}
 
-.adc-title{position:relative;margin:0;font-size:25px;line-height:1.08;font-weight:700;letter-spacing:-0.02em}
+.pc-title{position:relative;margin:0;font-size:25px;line-height:1.08;font-weight:700;letter-spacing:-0.02em}
 
-.adc-title mark{background:#F2C14E;color:#14161A;padding:0 4px;border-radius:4px}
+.pc-title mark{background:#F2C14E;color:#14161A;padding:0 4px;border-radius:4px}
 
-.adc-sub{position:relative;margin:0;font-size:13px;line-height:1.4;color:#D5D8DD}
+.pc-sub{position:relative;margin:0;font-size:13px;line-height:1.4;color:#D5D8DD}
 
-.adc-cta{position:relative;display:inline-flex;align-self:flex-start;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#14161A;font-size:13px;font-weight:700}
+.pc-cta{position:relative;display:inline-flex;align-self:flex-start;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#14161A;font-size:13px;font-weight:700}
 
-.feed-ad{width:290px;border-radius:18px;overflow:hidden;border:1px solid #E2E2E2;background:#FFFFFF;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.feed-post{width:290px;border-radius:18px;overflow:hidden;border:1px solid #E2E2E2;background:#FFFFFF;box-shadow:0 12px 30px rgba(0,0,0,.08)}
 
 .fa-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
 
@@ -928,21 +928,21 @@ html:not(.js) .legal:target,.legal.is-open{display:block}
 @media (max-width:767px){
 .demo-stage{padding:16px;border-radius:20px}
 
-.ad-row{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}
+.dm-row{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}
 
-.ad-notes{justify-self:stretch}
+.dm-notes{justify-self:stretch}
 
-.ad-creative{width:min(200px,60%)}
+.dm-creative{width:min(200px,60%)}
 
-.adc-title{font-size:20px}
+.pc-title{font-size:20px}
 
-.feed-ad{width:100%;max-width:320px}
+.feed-post{width:100%;max-width:320px}
 
 .fa-media{aspect-ratio:16/9;font-size:19px;padding:14px}
 
 .fa-text{min-height:0}
 
-.ad-notes .demo-p{font-size:14px}
+.dm-notes .demo-p{font-size:14px}
 
 .book-cover{width:min(190px,58%)}
 
@@ -1013,17 +1013,17 @@ html:not(.js) .legal:target,.legal.is-open{display:block}
 
 
 
-.ad-play{appearance:none;border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .22s var(--ease-out),box-shadow .22s ease}
-@media (hover:hover) and (pointer:fine){.ad-play:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(0,0,0,.24)}}
+.dm-play{appearance:none;border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .22s var(--ease-out),box-shadow .22s ease}
+@media (hover:hover) and (pointer:fine){.dm-play:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(0,0,0,.24)}}
 
-.ad-play:active{transform:scale(.98);transition-duration:.08s}
+.dm-play:active{transform:scale(.98);transition-duration:.08s}
 
-.ad-play:focus-visible{outline:2px solid #0B0B0B;outline-offset:4px}
+.dm-play:focus-visible{outline:2px solid #0B0B0B;outline-offset:4px}
 
-.adc-play{position:absolute;left:50%;top:36%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.94);color:#14161A;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s var(--ease-out)}
+.pc-play{position:absolute;left:50%;top:36%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.94);color:#14161A;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s var(--ease-out)}
 
-.adc-play svg{width:24px;height:24px;margin-left:3px}
-@media (hover:hover) and (pointer:fine){.ad-play:hover .adc-play{transform:scale(1.06)}}
+.pc-play svg{width:24px;height:24px;margin-left:3px}
+@media (hover:hover) and (pointer:fine){.dm-play:hover .pc-play{transform:scale(1.06)}}
 
 
 
@@ -1760,17 +1760,17 @@ p{text-wrap:pretty}
 </div>
 </div>
 <div class="view" data-view="peca">
-<div class="ad-row">
-<!-- Capa em HTML/CSS; o clique abre o vídeo do Instagram (data-vid). Para trocar a capa por uma arte real, ponha um <img> dentro de .ad-creative. -->
-<button type="button" class="ad-creative ad-play" data-vid="De90Gt5Asgw" aria-label="Assistir ao vídeo da peça pronta">
-<div class="adc-facade" aria-hidden="true"></div>
-<span class="adc-brand">Sua engenharia</span>
-<p class="adc-title">Quando foi a última <mark>vistoria</mark> da fachada do seu prédio?</p>
-<p class="adc-sub">Trincas, manchas e reboco solto avisam antes.</p>
-<span class="adc-cta">Agendar vistoria pelo WhatsApp</span>
-<span class="adc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg></span>
+<div class="dm-row">
+<!-- Capa em HTML/CSS; o clique abre o vídeo do Instagram (data-vid). Para trocar a capa por uma arte real, ponha um <img> dentro de .dm-creative. -->
+<button type="button" class="dm-creative dm-play" data-vid="De90Gt5Asgw" aria-label="Assistir ao vídeo da peça pronta">
+<div class="pc-facade" aria-hidden="true"></div>
+<span class="pc-brand">Sua engenharia</span>
+<p class="pc-title">Quando foi a última <mark>vistoria</mark> da fachada do seu prédio?</p>
+<p class="pc-sub">Trincas, manchas e reboco solto avisam antes.</p>
+<span class="pc-cta">Agendar vistoria pelo WhatsApp</span>
+<span class="pc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg></span>
 </button>
-<div class="ad-notes">
+<div class="dm-notes">
 <p class="demo-h">A mesma ideia, pronta para publicar</p>
 <p class="demo-p">A pergunta da abertura vira o título. A composição prioriza a leitura rápida no feed, e a chamada leva direto ao agendamento.</p>
 <p class="demo-meta">Formato 9:16 · Reels e Stories · toque para assistir</p>
@@ -1790,14 +1790,14 @@ p{text-wrap:pretty}
 </div>
 <div class="views">
 <div class="view on" data-view="frio">
-<div class="ad-row">
-<div class="feed-ad">
+<div class="dm-row">
+<div class="feed-post">
 <div class="fa-top"><span class="fa-av" aria-hidden="true">E</span><span><b>Sua engenharia</b><small>Patrocinado</small></span></div>
 <p class="fa-text">Síndico, três sinais de que a fachada pede atenção: trincas, manchas de infiltração e reboco que soa oco ao toque.</p>
 <div class="fa-media fa-photo" aria-hidden="true"><span class="fimg f-De90Gt5Asgw" style="background-position: 50% 35%" aria-hidden="true"></span></div>
 <div class="fa-bar"><span>Vídeo · 30 s</span><span class="fa-cta">Assistir ao vídeo</span></div>
 </div>
-<div class="ad-notes">
+<div class="dm-notes">
 <p class="demo-meta">Público</p>
 <p class="demo-h">Síndicos e administradoras da região</p>
 <p class="demo-p">Quem ainda não conhece a empresa recebe primeiro um conteúdo útil: aprende a reconhecer o desgaste antes de ouvir uma oferta.</p>
@@ -1805,14 +1805,14 @@ p{text-wrap:pretty}
 </div>
 </div>
 <div class="view" data-view="quente">
-<div class="ad-row">
-<div class="feed-ad">
+<div class="dm-row">
+<div class="feed-post">
 <div class="fa-top"><span class="fa-av" aria-hidden="true">E</span><span><b>Sua engenharia</b><small>Patrocinado</small></span></div>
 <p class="fa-text">Você viu os sinais. Agora é hora de saber como está o seu prédio: um engenheiro avalia a fachada e explica os próximos passos.</p>
 <div class="fa-media fa-photo" aria-hidden="true"><span class="fimg f-Df4wYX3gnuX" style="background-position: 50% 22%" aria-hidden="true"></span></div>
 <div class="fa-bar"><span>Atendimento pelo WhatsApp</span><span class="fa-cta">Chamar no WhatsApp</span></div>
 </div>
-<div class="ad-notes">
+<div class="dm-notes">
 <p class="demo-meta">Público</p>
 <p class="demo-h">Quem já assistiu ao vídeo</p>
 <p class="demo-p">Quem demonstrou interesse recebe o convite direto para pedir a vistoria, com a conversa começando no WhatsApp.</p>
@@ -1865,13 +1865,13 @@ p{text-wrap:pretty}
 <div class="demo-head"><span class="demo-tag">Campanha demonstrativa</span><span class="demo-sub">Material digital para síndicos</span></div>
 <div class="views">
 <div class="view on" data-view="capa">
-<div class="ad-row">
+<div class="dm-row">
 <div class="book book-cover" aria-hidden="true">
 <span class="bk-k">Guia prático</span>
 <span class="bk-t">Checklist de vistoria para síndicos</span>
 <span class="bk-f">Sua engenharia</span>
 </div>
-<div class="ad-notes">
+<div class="dm-notes">
 <p class="demo-h" tabindex="-1">Checklist de vistoria para síndicos</p>
 <p class="demo-p">Um material curto que o síndico baixa, usa no prédio e guarda. O conhecimento da equipe vira produto, e a próxima conversa já começa com confiança.</p>
 <div class="actions"><button type="button" class="btn btn-dark bk-go" data-to="p1">Espiar o material</button></div>
@@ -2269,7 +2269,7 @@ p{text-wrap:pretty}
     demos.forEach(function (e) {
       var on = e.getAttribute('data-svc') === id;
       e.classList.toggle('on', on);
-      if (on) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true');
+      if (on) { e.removeAttribute('aria-hidden'); e.inert = false; } else { e.setAttribute('aria-hidden', 'true'); e.inert = true; }
     });
   }
   /* dentro de cada demonstração: botões que trocam a vista */
@@ -2277,7 +2277,7 @@ p{text-wrap:pretty}
     Array.prototype.forEach.call(demo.querySelectorAll('.view'), function (v) {
       var on = v.getAttribute('data-view') === name;
       v.classList.toggle('on', on);
-      if (on) v.removeAttribute('aria-hidden'); else v.setAttribute('aria-hidden', 'true');
+      if (on) { v.removeAttribute('aria-hidden'); v.inert = false; } else { v.setAttribute('aria-hidden', 'true'); v.inert = true; }
     });
     Array.prototype.forEach.call(demo.querySelectorAll('.seg-btn'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-view') === name ? 'true' : 'false');
@@ -2288,7 +2288,8 @@ p{text-wrap:pretty}
     }
   }
   demos.forEach(function (d) {
-    Array.prototype.forEach.call(d.querySelectorAll('.view:not(.on)'), function (v) { v.setAttribute('aria-hidden', 'true'); });
+    Array.prototype.forEach.call(d.querySelectorAll('.view:not(.on)'), function (v) { v.setAttribute('aria-hidden', 'true'); v.inert = true; });
+    if (!d.classList.contains('on')) d.inert = true;
     Array.prototype.forEach.call(d.querySelectorAll('.seg-btn'), function (b) {
       b.addEventListener('click', function () { showView(d, b.getAttribute('data-view'), false); });
     });
@@ -2440,7 +2441,7 @@ p{text-wrap:pretty}
     dlg.querySelector('.sc-close').addEventListener('click', close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); else if (e.target.closest && e.target.closest('a[href="#cookies"]')) close(); });
     covers.forEach(function (c) { c.addEventListener('click', function () { open(c); }); });
-    Array.prototype.forEach.call(document.querySelectorAll('.ad-play'), function (b) { b.addEventListener('click', function () { open(b); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('.dm-play'), function (b) { b.addEventListener('click', function () { open(b); }); });
     window.addEventListener('message', function (e) {
       if (!/^https:\/\/www\.instagram\.com$/.test(e.origin)) return;
       var data = e.data;
